@@ -29,6 +29,7 @@ import { downloadTextFile } from '@/lib/download';
 import { presetFileName, serializePreset } from '@/lib/presets/preset-file';
 import type { Preset } from '@/lib/presets/registry';
 
+import { PresetWinChance } from '../difficulty/preset-win-chance';
 import { PresetDetails } from './preset-details';
 
 interface EditablePresetProps {
@@ -162,6 +163,7 @@ export const PresetCard: React.FC<EditablePresetProps> = ({
                                     {preset.description}
                                 </Text>
                             )}
+                            <PresetWinChance preset={preset} />
                         </Stack>
                     </Radio.Card>
                 </Popover.Target>

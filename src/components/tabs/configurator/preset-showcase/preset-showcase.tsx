@@ -11,6 +11,7 @@ import { usePresetsContext } from '@/components/contexts/presets-context';
 import type { ImportSummary } from '@/lib/presets/preset-file';
 import type { Preset } from '@/lib/presets/registry';
 
+import { PresetWinChanceCaption } from '../difficulty/preset-win-chance';
 import { PresetCardList } from './preset-card-list';
 import { ImportSummaryAlert, PresetFileButtons } from './preset-file-buttons';
 import { PresetModal } from './preset-modal';
@@ -63,6 +64,7 @@ export const PresetShowcase: React.FC = () => {
                 />
             )}
 
+            <PresetWinChanceCaption />
             <PresetCardList onEdit={openEditor} />
 
             <PresetModal

@@ -35,3 +35,8 @@ export const EDITED_SLOTS_STORAGE_KEY = 'nuttyb-edited-slots';
  * Key for storing user's currently active preset ID.
  */
 export const ACTIVE_PRESET_ID_STORAGE_KEY = 'nuttyb-active-preset-id';
+
+/**
+ * Key for storing which difficulty estimate prototype is shown.
+ */
+export const DIFFICULTY_VARIANT_STORAGE_KEY = 'nuttyb-difficulty-variant';

@@ -6,6 +6,7 @@ import { Alert, Box, Grid } from '@mantine/core';
 
 import { useConfiguratorContext } from '@/components/contexts/configurator-context';
 import { useCustomTweaksContext } from '@/components/contexts/custom-tweaks-context';
+import { DifficultyProvider } from '@/components/contexts/difficulty-context';
 import { useLuaBundleContext } from '@/components/contexts/lua-bundle-context';
 import { usePresetsContext } from '@/components/contexts/presets-context';
 import { TweakDataProvider } from '@/components/contexts/tweak-data-context';
@@ -16,6 +17,7 @@ import {
     PageWrapper,
 } from '@/components/page-wrapper';
 import { Configurator } from '@/components/tabs/configurator/configurator';
+import { DifficultySwitcher } from '@/components/tabs/configurator/difficulty/difficulty-switcher';
 import { GeneratedCommands } from '@/components/tabs/configurator/generated-commands';
 import { useTweakData } from '@/hooks/use-tweak-data';
 
@@ -68,21 +70,24 @@ export default function Page() {
                 error={tweakError}
                 droppedTweaks={droppedTweaks}
             >
-                <Grid gap='xl'>
-                    <Grid.Col span={{ base: 12, lg: 8 }}>
-                        <Configurator />
-                    </Grid.Col>
-                    <Grid.Col span={{ base: 12, lg: 4 }}>
-                        <Box
-                            pos='sticky'
-                            top={OUTPUT_TOP}
-                            // In two-column layout the panel fills the window, so it never scrolls off
-                            h={{ lg: PAGE_HEIGHT }}
-                        >
-                            <GeneratedCommands />
-                        </Box>
-                    </Grid.Col>
-                </Grid>
+                <DifficultyProvider>
+                    <Grid gap='xl'>
+                        <Grid.Col span={{ base: 12, lg: 8 }}>
+                            <Configurator />
+                        </Grid.Col>
+                        <Grid.Col span={{ base: 12, lg: 4 }}>
+                            <Box
+                                pos='sticky'
+                                top={OUTPUT_TOP}
+                                // In two-column layout the panel fills the window, so it never scrolls off
+                                h={{ lg: PAGE_HEIGHT }}
+                            >
+                                <GeneratedCommands />
+                            </Box>
+                        </Grid.Col>
+                    </Grid>
+                    <DifficultySwitcher />
+                </DifficultyProvider>
             </TweakDataProvider>
         </PageWrapper>
     );

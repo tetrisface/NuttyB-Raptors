@@ -7,6 +7,8 @@ import { NumberInput, SimpleGrid, Stack, Title } from '@mantine/core';
 import { LabelWithTooltip } from '@/components/common/label-with-tooltip';
 import { useNumberSetting } from '@/hooks/use-number-setting';
 
+import { DifficultySlot } from '../difficulty/difficulty-slot';
+
 export const DifficultySection: React.FC = () => {
     const queenCount = useNumberSetting('queenCount');
     const raptorHpMult = useNumberSetting('raptorHpMult');
@@ -56,6 +58,7 @@ export const DifficultySection: React.FC = () => {
                         required
                     />
                 </SimpleGrid>
+                <DifficultySlot place='section' />
             </Stack>
         </Stack>
     );

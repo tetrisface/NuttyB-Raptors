@@ -20,6 +20,8 @@ import { IconCheck, IconCopy } from '@tabler/icons-react';
 import { ICON_SIZE_MD } from '@/components/common/icon-style';
 import { useTweakDataContext } from '@/components/contexts/tweak-data-context';
 
+import { DifficultySlot } from './difficulty/difficulty-slot';
+
 interface SlotMeterProps {
     label: string;
     used: number;
@@ -78,6 +80,8 @@ export const GeneratedCommands: React.FC = () => {
                         />
                     </>
                 )}
+
+                {!error && <DifficultySlot place='commands' />}
 
                 {error && (
                     <Alert color='red' title="Couldn't generate the commands">
