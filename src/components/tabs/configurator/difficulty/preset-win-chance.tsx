@@ -26,7 +26,7 @@ const Figure: React.FC<{ preset: Preset }> = ({ preset }) => {
                     ? state?.status === 'unavailable'
                         ? 'No estimate'
                         : 'Estimating…'
-                    : `Win chance about ${formatWinChance(winChance)}${state?.estimate?.isWithoutTweaks ? ' so far' : ''}`}
+                    : `Win chance about ${formatWinChance(winChance)}${state?.estimate?.isWithoutTweaks ? ', tweaks not counted yet' : ''}`}
             </Text>
             <Progress
                 size='xs'
