@@ -18,6 +18,15 @@ const TIMEOUT_MS = 60_000;
  */
 const ASK_AGAIN_AFTER_MS = [12_000, 15_000, 25_000, 50_000];
 
+/**
+ * The waits before asking again when the service is busy. It answers one
+ * request at a time and refuses the rest, so a refusal says little.
+ */
+const RETRY_BUSY_AFTER_MS = [1_500, 4_000, 10_000];
+
+/** A refusal that asking again will not change */
+class FinalError extends Error {}
+
 export interface EstimateState {
     status: 'loading' | 'ready' | 'unavailable';
     estimate?: Estimate;
@@ -28,6 +37,8 @@ interface Entry {
     listeners: Set<() => void>;
     /** How often it was asked again */
     repeats: number;
+    /** How often in a row the service was too busy to answer */
+    refusals: number;
     timer?: ReturnType<typeof setTimeout>;
 }
 
@@ -55,7 +66,11 @@ async function ask(body: string): Promise<Estimate | undefined> {
         body,
         signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) {
+        const isBusy = response.status === 429 || response.status >= 500;
+        const message = `HTTP ${response.status}`;
+        throw isBusy ? new Error(message) : new FinalError(message);
+    }
     return readEstimate(await response.json());
 }
 
@@ -70,6 +85,13 @@ async function answer(body: string, entry: Entry): Promise<void> {
             : { status: 'unavailable' };
     } catch (error) {
         console.warn('[difficulty] The stats service did not answer:', error);
+        const wait = RETRY_BUSY_AFTER_MS[entry.refusals];
+        const isFinal = error instanceof FinalError || wait === undefined;
+        if (!entry.state.estimate && !isFinal) {
+            entry.refusals += 1;
+            entry.timer = setTimeout(() => enqueue(body, entry, true), wait);
+            return;
+        }
         // Asking again in vain keeps the figures already there
         if (!entry.state.estimate) entry.state = { status: 'unavailable' };
     }
@@ -104,6 +126,7 @@ export function followEstimate(
         state: { status: 'loading' },
         listeners: new Set(),
         repeats: 0,
+        refusals: 0,
     };
     // Before asking: a request nobody follows is dropped
     followed.listeners.add(notify);

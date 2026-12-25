@@ -156,6 +156,39 @@ describe('followEstimate', () => {
         stop();
     });
 
+    test('waits for a busy service instead of giving up', async () => {
+        const requests = serviceAnswers(
+            () => new Response('busy', { status: 429 }),
+            () => new Response('busy', { status: 503 }),
+            () => counted(0.28)
+        );
+        const shown: unknown[] = [];
+
+        const stop = followEstimate(
+            'busy',
+            () => shown.push(getEstimateState('busy')?.status),
+            true
+        );
+        await settled();
+
+        expect(shown).toEqual(['ready']);
+        expect(requests()).toBe(3);
+        stop();
+    });
+
+    test('does not repeat a question the service rejects', async () => {
+        const requests = serviceAnswers(
+            () => new Response('bad request', { status: 400 })
+        );
+
+        const stop = followEstimate('rejected', () => {}, true);
+        await settled();
+
+        expect(getEstimateState('rejected')).toEqual({ status: 'unavailable' });
+        expect(requests()).toBe(1);
+        stop();
+    });
+
     test('says so when there is no answer, or no win chance in it', async () => {
         serviceAnswers(() => new Response('busy', { status: 503 }));
         const stopFailing = followEstimate('failing', () => {}, true);
