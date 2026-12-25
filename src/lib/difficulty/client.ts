@@ -5,12 +5,7 @@
 
 import { type Estimate, readEstimate } from './estimate';
 
-// shortcut: the service's answers carry a doubled CORS header that browsers
-// refuse, so a prototype build points this at a relay; drop the override once
-// the service is fixed.
-const ENDPOINT =
-    process.env.NEXT_PUBLIC_STATS_API_URL ||
-    'https://d29i3oohxql6zz.cloudfront.net/api/v1/stats';
+const ENDPOINT = 'https://d29i3oohxql6zz.cloudfront.net/api/v1/stats';
 
 /** The service can take half a minute to wake up */
 const TIMEOUT_MS = 60_000;

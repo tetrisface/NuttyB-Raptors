@@ -74,7 +74,8 @@ export function DifficultyProvider({
     const { commandText } = useTweakDataContext();
     const [variant, setStoredVariant] = useLocalStorage<DifficultyVariant>(
         DIFFICULTY_VARIANT_STORAGE_KEY,
-        'line',
+        // Asks the service nothing until the button is pressed
+        'request',
         { onLoad: (stored) => parseDifficultyVariant(stored) ?? null }
     );
     const [chosenPlayers, setChosenPlayers] = useState<number>();
